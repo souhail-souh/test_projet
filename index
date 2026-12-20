@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahara</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <input type="checkbox" id="menu-toggle">
+  <label for="menu-toggle" class="menu-btn" aria-label="فتح أو إغلاق القائمة">☰</label>
+
+  <aside>
+    <h1>القائمة الرئيسية</h1>
+    <nav>
+      <ul>
+        <li><a href="#ra2issiya" class="active"> الرئيسية</a></li>
+        <li><a href="#ta3abir">التعابير</a></li>
+        <li><a href="#amtal">الأمثال  </a></li>
+        <li><a href="#xi3r">الشعر الحساني</a></li>
+        <li><a href="#hikayat">الحكايات 
+        <li><a href="#assaguelmim">أسا الزاك وكلميم</a></li>
+        
+      </ul>
+    </nav>
+  </aside>
+
+   <header class="site-header">
+    <nav class="nav-bar" aria-label="التنقل الرئيسي">
+      <h1 class="brand" id="ra2issiya">عالم الصحراء</h1>
+
+      <ul class="nav-links">
+        <li><a href="#overview">نظرة عامة</a></li>
+        <li><a href="#nature">الطبيعة والكثبان</a></li>
+        <li><a href="#culture">الثقافة والحياة</a></li>
+        <li><a href="#gallery">مقاطع وفيديوهات</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-info">
+      <h1>اللهجة الحسانية و التعابير الشعرية</h1>
+      <p>
+        اللهجة الحسانية هي لهجة عربية ذات أصول فصيحة تنتشر في الصحراء الكبرى وجنوب المغرب وموريتانيا، وتعبر عن حياة البادية والرمال والكرم
+      </p>
+      <div class="meta-tags">
+        <span>الموضوع:الحسانية</span>
+        <span>•</span>
+        <span>تحديث المحتوى: 2026</span>
+      </div>
+    </div>
+  </header>
+  
+
+  <div class="top-media-bg">
+    <video autoplay muted loop playsinline>
+      <source src="video/sahara.mp4" type="video/mp4" />
+    </video>
+  </div>
+
+  <main class="page-content">
+    <h1> يامرحبا, يامرحبا</h1>
+    <p>يااا وني بيك والف مرحبا</p>
+  </main><br><br><br><br><br>
+  <div><center>
+    <h1>اللهجة الحسانية</h1>
+    <p>هي لهجة عربية ذات أصول فصيحة واضحة، تنتشر في الصحراء الكبرى وخصوصاً في جنوب المغرب وموريتانيا وأجزاء من شمال مالي والجزائر. أما التعابير الشعرية الحسانية فهي صور بلاغية وأمثال وأوزان شعرية مرتبطة ببيئة الصحراء، وتُعرف أبرز ألوانها الغنائية والشعرية بـ«لغناء» و«التبراع».</p></center>
+  </div>
+  
+
+</body>
+</html>
+* {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #000000; /* لون الصفحة الأساسي أسود باش يتناغم مع التدرج */
+      color: #ffffff;
+      font-family: system-ui, sans-serif;
+      min-height: 200vh; /* غير باش يبان السكرول */
+    }
+
+    /* منطقة الفيديو فالأعلى */
+    .top-media-bg {
+      position: absolute; /* بدلها بـ fixed إلا بغيتيه يبقى ثابت مع السكرول */
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50vh; /* حوالي 25% من ارتفاع الشاشة - تقدر دير 20vh أو 220px */
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none; /* باش ما يمنعش الكليك على العناصر */
+    }
+
+    .top-media-bg video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* باش يعمر المساحة بلا ما يتشوّه */
+      display: block;
+    }
+
+    /* التدرج الأسود من الأسفل باش يذوب الفيديو فالكحل */
+    .top-media-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 0.35) 55%,
+        rgba(0, 0, 0, 1) 100%
+      );
+    }
+
+    /* محتوى الصفحة فوق الخلفية */
+    .page-content {
+      position: relative;
+      z-index: 1;
+      padding: 40px 24px;
+    }
+    .site-header {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 24px;
+    }
+
+
+
+
+
+
+    /* ASIDE KAML*/
+     #menu-toggle { display: none; }
+
+    /* 2) الـ label هو الزر لي كنكليكيو عليه */
+    .menu-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 20;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f0cb7d;/*dok 3 xrtat*/
+      color: #fff;
+      font-size: 22px;
+      border-radius: 10px;
+      cursor: pointer;
+      user-select: none;
+    
+    }
+
+    /* 3) الـ aside مخبي (برا الشاشة) بالأصل */
+    aside {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 240px;
+      height: 100vh;
+      background: #fada94;
+      padding: 70px 10px 20px;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      z-index: 10;
+      opacity: 90%;
+    }
+
+    aside h1 {
+      color: #000000;
+      font-size: 13px;
+      font-weight: 400;
+      padding: 0 14px 14px;
+    }
+
+    nav ul { list-style: none; }
+
+    nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      margin-bottom: 4px;
+      color: #000000;
+      text-decoration: none;
+      font-size: 15px;
+      border-radius: 12px;
+      transition: background 0.2s;
+    }
+
+    nav a:hover { background: rgba(255, 255, 255, 0.08); }
+
+    nav a.active {
+      background: linear-gradient(90deg, #fcf8ec, #fddd85);
+      color: #000000;
+    }
+
+   
+
+    /* 4) فاش الـ checkbox يتحدد، الـ aside كيبان */
+    #menu-toggle:checked ~ aside {
+      transform: translateX(0);
+    }
+
+    /* الزر كيبدل الشكل وكيتحرك مع القائمة */
+    #menu-toggle:checked ~ .menu-btn {
+      right: 256px;
+      background: #e5484d;
+    }
+
+    
+    
+    
+    
+    
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #f5b971;
+    }
+
+    /* معلومات مختصرة داخل الهيدر */
+    .hero-info {
+      margin-top: 28px;
+      max-width: 680px;
+    }
+
+    .hero-info h1 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .hero-info p {
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.98rem;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .meta-tags {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: #f5b971;
+    }
